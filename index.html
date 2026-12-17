@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where on Earth fits you? — Astrocartography MVP</title>
+<meta name="description" content="Enter your birth details and see your #1 city on Earth for career, love or life — free. 52 cities ranked against your planetary lines.">
+<meta property="og:title" content="Where on Earth fits you?">
+<meta property="og:description" content="Your #1 city for career, love or life, ranked from your birth chart lines. Free result, Top 20 report coming soon.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">Merry Shipmas demo · Astrocartography</p>
+    <h1>Where on Earth fits you?</h1>
+    <p class="sub">Enter your birth details. We rank 52 cities against your planetary lines and show your #1 city for free.</p>
+  </header>
+
+  <section class="card" aria-label="Birth details">
+    <label>Birth date <input type="date" id="date" value="2000-10-19"></label>
+    <label>Birth time (local) <input type="time" id="time" value="12:00"></label>
+    <label>Birth place preset
+      <select id="preset"></select>
+    </label>
+    <div class="row">
+      <label>Birth latitude <input type="number" id="birthLat" step="0.01"></label>
+      <label>Birth longitude <input type="number" id="birthLon" step="0.01"></label>
+      <label>UTC offset (hours) <input type="number" id="tz" step="0.5" min="-12" max="14"></label>
+    </div>
+    <label>I care most about
+      <select id="focus">
+        <option value="career">Career</option>
+        <option value="love">Love</option>
+        <option value="life">Life</option>
+      </select>
+    </label>
+    <button id="go" type="button">Find my #1 city — free</button>
+    <p class="small">Tip: birth time and timezone matter most. Birthplace is saved for your record; the lines themselves come from the exact UTC birth moment.</p>
+  </section>
+
+  <section class="card">
+    <canvas id="map" width="960" height="480" aria-label="World scatter map of ranked cities and planetary MC lines"></canvas>
+    <p class="small">Gold lines: simplified MC lines for Sun / Venus / Jupiter / Moon. Gold dot: your #1 city. Blue dots: the rest of your Top 20.</p>
+  </section>
+
+  <section class="card" id="result" aria-live="polite">
+    <h2>Your free result will appear here</h2>
+    <p>Try the sample date, or enter your own, then press the button.</p>
+  </section>
+
+  <section class="card" id="share" hidden>
+    <h2>Share your result</h2>
+    <p class="small">A card with your #1 city — post it and ask friends where they land.</p>
+    <canvas id="shareCard" width="1080" height="1080" aria-label="Shareable result card with your number one city"></canvas>
+    <div class="row">
+      <button id="downloadCard" type="button">Download card (PNG)</button>
+      <button id="copyResult" type="button" class="secondary">Copy result text</button>
+    </div>
+    <p class="small" id="shareMsg" aria-live="polite"></p>
+  </section>
+
+  <section class="card" id="locked" hidden>
+    <h2>Your Top 20 cities</h2>
+    <ol id="lockedList" start="2"></ol>
+    <div id="paywall">
+      <p><strong>Unlock Top 20 + reasons + suggested moving window</strong></p>
+      <p>$19.90 one-time (test price). No payment is taken in this demo.</p>
+      <button id="unlock" type="button">Unlock my Top 20 — $19.90</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>For entertainment and self-exploration only. This MVP uses simplified astronomical approximations, not Swiss Ephemeris precision, and makes no claim that astrology predicts your future or where you should live. Do not make a moving decision from this demo alone.</p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
